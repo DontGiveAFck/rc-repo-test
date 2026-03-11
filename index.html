@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RC Repro</title>
+    <style>
+      body {
+        font-family: -apple-system, sans-serif;
+        padding: 20px;
+        max-width: 500px;
+        margin: 0 auto;
+      }
+      button {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        margin-bottom: 12px;
+        font-size: 16px;
+        border: none;
+        border-radius: 10px;
+        background: #007aff;
+        color: white;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: #34c759;
+      }
+      button.danger {
+        background: #ff3b30;
+      }
+      #log {
+        margin-top: 20px;
+        padding: 12px;
+        background: #f2f2f7;
+        border-radius: 10px;
+        font-size: 13px;
+        font-family: monospace;
+        max-height: 400px;
+        overflow-y: auto;
+      }
+      .log-entry {
+        padding: 4px 0;
+        border-bottom: 1px solid #e0e0e0;
+      }
+      .log-entry.error { color: red; }
+      .log-entry.success { color: green; }
+      .log-entry.warn { color: orange; }
+      h2 { font-size: 14px; color: #666; margin-top: 24px; margin-bottom: 8px; }
+    </style>
+  </head>
+  <body>
+    <h1>RC Paywall Repro</h1>
+
+    <h2>STEP 1 — Initialize</h2>
+    <button id="btn-configure">Configure RevenueCat + Capawesome</button>
+
+    <h2>STEP 2 — Reproduce the bug</h2>
+    <p style="font-size:13px;color:#555;">
+      Simulates the production flow: paywall shown on app start (awaited), then
+      <code>promptForNotifications</code> fires <strong>without await</strong> (after async delay),
+      then user re-opens paywall manually. Notification dialog appears while paywall is active → paywall returns PURCHASED with no purchase made.
+    </p>
+    <button id="btn-repro" class="danger">▶ Reproduce Bug</button>
+
+    <h2>STEP 3 — Individual actions</h2>
+    <button id="btn-paywall" class="secondary">Open Paywall</button>
+    <button id="btn-notify" class="secondary">Request Notification Permission</button>
+
+    <div id="log"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

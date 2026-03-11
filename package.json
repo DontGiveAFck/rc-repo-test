@@ -1,0 +1,26 @@
+{
+  "name": "rc-repro",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "sync:ios": "npx cap sync ios",
+    "open:ios": "npx cap open ios",
+    "postinstall": "patch-package"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "@capawesome-team/capacitor-purchases": "0.3.7",
+    "@revenuecat/purchases-capacitor": "^12.2.1",
+    "@revenuecat/purchases-capacitor-ui": "^12.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "patch-package": "^8.0.0",
+    "typescript": "^5.1.6",
+    "vite": "^5.0.0"
+  }
+}
