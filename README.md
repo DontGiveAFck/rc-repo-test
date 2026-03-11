@@ -1,9 +1,3 @@
-# RevenueCat Paywall Bug Reproduction
-
-## Bug Description
-
-`RevenueCatUI.presentPaywall()` (with custom `PurchaseLogic` and `purchasesAreCompletedBy: MY_APP + STOREKIT_2`) returns `PAYWALL_RESULT.PURCHASED` **without the user tapping any button** and **without `performPurchase` or `performRestore` being called**.
-
 ## Reproduction Steps
 
 1. `npm install`
@@ -16,6 +10,9 @@
 8. close paywall
 9. open paywall again
 10. close paywall
+11. open paywall again
+12. close paywall
+    (sometimes need to do last 2 steps several times)
 
 Result: paywall returned PURCHASED result however no purchase was made.
 
